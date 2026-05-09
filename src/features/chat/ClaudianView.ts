@@ -236,13 +236,6 @@ export class ClaudianView extends ItemView {
     // Title slot container (logo + title or tabs)
     this.titleSlotEl = header.createDiv({ cls: 'claudian-title-slot' });
 
-    // Logo (hidden when 2+ tabs) — populated by syncHeaderLogo()
-    this.logoEl = this.titleSlotEl.createSpan({ cls: 'claudian-logo' });
-    this.syncHeaderLogo(DEFAULT_CHAT_PROVIDER_ID);
-
-    // Title text (hidden in header mode when 2+ tabs)
-    this.titleTextEl = this.titleSlotEl.createEl('h4', { text: 'Claudian', cls: 'claudian-title-text' });
-
     // Header actions container (for header mode - initially hidden)
     this.headerActionsEl = header.createDiv({ cls: 'claudian-header-actions claudian-header-actions-slot' });
     this.headerActionsEl.style.display = 'none';
