@@ -31,6 +31,7 @@ import {
 } from './core/types';
 import type { ChatViewPlacement, EnvironmentScope } from './core/types/settings';
 import { ClaudianView } from './features/chat/ClaudianView';
+import { DEFAULT_MAX_TABS, MAX_TABS, MIN_TABS } from './features/chat/tabs/types';
 import { type InlineEditContext, InlineEditModal } from './features/inline-edit/ui/InlineEditModal';
 import { ClaudianSettingTab } from './features/settings/ClaudianSettings';
 import { setLocale } from './i18n/i18n';
@@ -755,8 +756,8 @@ export default class ClaudianPlugin extends Plugin {
   }
 
   private getMaxTabsLimit(): number {
-    const maxTabs = this.settings.maxTabs ?? 3;
-    return Math.max(3, Math.min(10, maxTabs));
+    const maxTabs = this.settings.maxTabs ?? DEFAULT_MAX_TABS;
+    return Math.max(MIN_TABS, Math.min(MAX_TABS, maxTabs));
   }
 
 }

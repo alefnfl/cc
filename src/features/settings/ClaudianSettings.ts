@@ -13,6 +13,7 @@ import { getAvailableLocales, getLocaleDisplayName, setLocale, t } from '../../i
 import type { Locale, TranslationKey } from '../../i18n/types';
 import type ClaudianPlugin from '../../main';
 import { formatContextLimit, parseContextLimit, parseEnvironmentVariables } from '../../utils/env';
+import { DEFAULT_MAX_TABS } from '../chat/tabs/types';
 import { buildNavMappingText, parseNavMappings } from './keyboardNavigation';
 import { renderEnvironmentSettingsSection } from './ui/EnvironmentSettingsSection';
 
@@ -221,14 +222,14 @@ export class ClaudianSettingTab extends PluginSettingTab {
     maxTabsSetting.addSlider((slider) => {
       slider
         .setLimits(3, 10, 1)
-        .setValue(this.plugin.settings.maxTabs ?? 3)
+        .setValue(this.plugin.settings.maxTabs ?? DEFAULT_MAX_TABS)
         .setDynamicTooltip()
         .onChange(async (value) => {
           this.plugin.settings.maxTabs = value;
           await this.plugin.saveSettings();
           updateMaxTabsWarning(value);
         });
-      updateMaxTabsWarning(this.plugin.settings.maxTabs ?? 3);
+      updateMaxTabsWarning(this.plugin.settings.maxTabs ?? DEFAULT_MAX_TABS);
     });
 
     new Setting(container)

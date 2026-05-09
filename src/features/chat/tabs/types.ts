@@ -31,14 +31,9 @@ import type { NavigationSidebar } from '../ui/NavigationSidebar';
 import type { StatusPanel } from '../ui/StatusPanel';
 
 /**
- * Default number of tabs allowed.
- *
- * Set to 3 to balance usability with resource usage:
- * - Each tab has its own chat runtime and persistent query
- * - More tabs = more memory and potential SDK processes
- * - 3 tabs allows multi-tasking without excessive overhead
+ * Default tab count balancing usability and resource usage.
  */
-export const DEFAULT_MAX_TABS = 3;
+export const DEFAULT_MAX_TABS = 10;
 
 /**
  * Minimum number of tabs allowed (settings floor).

@@ -12,7 +12,7 @@ import type { HistoryConversationOpenState } from './controllers/ConversationCon
 import { getTabProviderId, onProviderAvailabilityChanged, updatePlanModeUI } from './tabs/Tab';
 import { TabBar } from './tabs/TabBar';
 import { TabManager } from './tabs/TabManager';
-import type { TabData, TabId } from './tabs/types';
+import { DEFAULT_MAX_TABS, type TabData, type TabId } from './tabs/types';
 import { recalculateUsageForModel } from './utils/usageInfo';
 
 export class ClaudianView extends ItemView {
@@ -375,7 +375,7 @@ export class ClaudianView extends ItemView {
   async createNewTab(): Promise<void> {
     const tab = await this.tabManager?.createTab();
     if (!tab) {
-      const maxTabs = this.plugin.settings.maxTabs ?? 3;
+      const maxTabs = this.plugin.settings.maxTabs ?? DEFAULT_MAX_TABS;
       new Notice(`Maximum ${maxTabs} tabs allowed`);
       return;
     }

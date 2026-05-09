@@ -42,7 +42,7 @@ export const DEFAULT_CLAUDIAN_SETTINGS: ClaudianSettings = {
 
   lastCustomModel: '',
 
-  maxTabs: 3,
+  maxTabs: 10,
   tabBarPosition: 'input',
   enableAutoScroll: true,
   deferMathRenderingDuringStreaming: true,
