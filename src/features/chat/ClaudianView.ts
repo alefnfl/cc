@@ -77,7 +77,7 @@ export class ClaudianView extends ItemView {
   }
 
   getDisplayText(): string {
-    return 'Claudian';
+    return '';
   }
 
   getIcon(): string {
